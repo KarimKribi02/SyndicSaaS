@@ -1,0 +1,68 @@
+<UserControl x:Class="SyndicSaaS.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="Tableau de bord — Année :" FontSize="18" FontWeight="Bold"
+                       Foreground="#1E293B" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <ComboBox x:Name="YearCombo" Width="100" Height="32" SelectionChanged="YearCombo_SelectionChanged">
+                <ComboBoxItem Content="2025"/>
+                <ComboBoxItem Content="2026" IsSelected="True"/>
+                <ComboBoxItem Content="2027"/>
+            </ComboBox>
+            <TextBlock x:Name="TicketsBadgeText" Foreground="#D97706" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Margin="24,0,0,0"/>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,20">
+            <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Total Encaissé" Foreground="#64748B" FontSize="13"/>
+                    <TextBlock x:Name="CollectedText" Text="0 DH" Foreground="#059669" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Total Dépenses" Foreground="#64748B" FontSize="13"/>
+                    <TextBlock x:Name="ExpensesText" Text="0 DH" Foreground="#DC2626" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="8" Padding="16" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Solde en Caisse" Foreground="#64748B" FontSize="13"/>
+                    <TextBlock x:Name="BalanceText" Text="0 DH" Foreground="#2563EB" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="White" CornerRadius="8" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="Taux de Recouvrement" Foreground="#64748B" FontSize="13"/>
+                    <TextBlock x:Name="RateText" Text="0 %" Foreground="#7C3AED" FontSize="22" FontWeight="Bold" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="16">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Évolution mensuelle (Revenus vs Dépenses)"
+                           FontSize="15" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,12"/>
+                <DataGrid x:Name="MonthlyGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="34">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Mois (N°)" Binding="{Binding Month}" Width="120"/>
+                        <DataGridTextColumn Header="Revenus Encaissés (DH)" Binding="{Binding Income, StringFormat={}{0:N2} DH}" Width="*"/>
+                        <DataGridTextColumn Header="Dépenses (DH)" Binding="{Binding Expense, StringFormat={}{0:N2} DH}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

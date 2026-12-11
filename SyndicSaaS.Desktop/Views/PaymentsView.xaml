@@ -1,0 +1,186 @@
+<UserControl x:Class="SyndicSaaS.Desktop.Views.PaymentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <DataTemplate x:Key="MonthCellTemplate">
+            <Button Content="{Binding Label}"
+                    Background="{Binding BgColor}"
+                    Foreground="{Binding FgColor}"
+                    FontWeight="SemiBold"
+                    FontSize="11"
+                    Height="28"
+                    Margin="2"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="MonthCell_Click"/>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre supérieure : Année + Légende -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,16" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                <TextBlock Text="Suivi des Cotisations — Année :" FontSize="18" FontWeight="Bold"
+                           Foreground="#1E293B" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <ComboBox x:Name="YearCombo" Width="100" Height="32" SelectionChanged="YearCombo_SelectionChanged">
+                    <ComboBoxItem Content="2025"/>
+                    <ComboBoxItem Content="2026" IsSelected="True"/>
+                    <ComboBoxItem Content="2027"/>
+                </ComboBox>
+                <Button Content="Actualiser" Height="32" Padding="14,0" Margin="10,0,0,0"
+                        Background="#E2E8F0" Foreground="#1E293B" BorderThickness="0"
+                        Click="RefreshBtn_Click"/>
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="#DCFCE7" CornerRadius="4" Padding="8,4" Margin="0,0,8,0">
+                    <TextBlock Text="Vert = Payé (Reçu PDF)" Foreground="#166534" FontSize="12" FontWeight="SemiBold"/>
+                </Border>
+                <Border Background="#FEE2E2" CornerRadius="4" Padding="8,4">
+                    <TextBlock Text="Rouge = Impayé (Encaisser)" Foreground="#991B1B" FontSize="12" FontWeight="SemiBold"/>
+                </Border>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Panneau d'encaissement rapide -->
+        <Border x:Name="PaymentPanel" Grid.Row="1" Background="White" BorderBrush="#2563EB" BorderThickness="1.5"
+                CornerRadius="8" Padding="16" Margin="0,0,0,16" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="SelectedTargetText" FontWeight="Bold" Foreground="#1E293B"
+                           VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                <TextBlock Text="Montant (DH) :" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="AmountBox" Width="90" Height="30" Padding="6,4" Margin="0,0,16,0"/>
+
+                <TextBlock Text="Mode :" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ComboBox x:Name="MethodCombo" Width="120" Height="30" Margin="0,0,16,0">
+                    <ComboBoxItem Content="Espèces" IsSelected="True"/>
+                    <ComboBoxItem Content="Virement"/>
+                    <ComboBoxItem Content="Chèque"/>
+                </ComboBox>
+
+                <Button x:Name="ConfirmPayBtn" Content="Valider le paiement" Height="32" Padding="14,0"
+                        Background="#059669" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                        Click="ConfirmPayBtn_Click"/>
+
+                <Button Content="Annuler" Height="32" Padding="12,0" Margin="8,0,0,0"
+                        Background="#E2E8F0" Foreground="#334155" BorderThickness="0"
+                        Click="CancelPayBtn_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Matrice annuelle des 12 mois -->
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="12">
+            <DataGrid x:Name="MatrixGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserAddRows="False" HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal" RowHeight="38">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Appt" Binding="{Binding ApartmentNumber}" Width="70" FontWeight="Bold"/>
+                    <DataGridTextColumn Header="Résident" Binding="{Binding ResidentName}" Width="150"/>
+
+                    <DataGridTemplateColumn Header="Jan" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M1}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Fév" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M2}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Mar" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M3}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Avr" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M4}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Mai" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M5}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Juin" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M6}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Juil" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M7}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Août" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M8}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Sep" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M9}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Oct" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M10}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Nov" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M11}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Déc" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <ContentControl Content="{Binding M12}" ContentTemplate="{StaticResource MonthCellTemplate}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
