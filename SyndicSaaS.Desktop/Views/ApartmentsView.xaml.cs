@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using System.Windows;
 using System.Windows.Controls;
 using SyndicSaaS.Desktop.Models;
@@ -71,20 +71,28 @@ public partial class ApartmentsView : UserControl
 
     private async void BulkAddBtn_Click(object sender, RoutedEventArgs e)
     {
-        if (!int.TryParse(BulkFloorsBox.Text, out var floors) || !int.TryParse(BulkPerFloorBox.Text, out var perFloor))
+        if (!int.TryParse(BulkFloorsBox.Text, out var floors) || floors <= 0 ||
+            !int.TryParse(BulkPerFloorBox.Text, out var perFloor) || perFloor <= 0)
         {
-            MessageBox.Show("Valeurs numériques invalides.");
+            MessageBox.Show("Veuillez saisir des valeurs numériques positives.");
             return;
         }
 
         try
         {
-            var payload = new
+            var prefix = BulkPrefixBox.Text.Trim();
+            var apartments = new List<object>();
+            int index = 1;
+            for (int f = 1; f <= floors; f++)
             {
-                prefix = BulkPrefixBox.Text.Trim(),
-                floors,
-                apartmentsPerFloor = perFloor
-            };
+                for (int u = 1; u <= perFloor; u++)
+                {
+                    apartments.Add(new { number = $"{prefix}{index}", floor = f });
+                    index++;
+                }
+            }
+
+            var payload = new { apartments };
             var res = await ApiClientService.Instance.Http.PostAsJsonAsync("api/apartments/bulk", payload);
             res.EnsureSuccessStatusCode();
 

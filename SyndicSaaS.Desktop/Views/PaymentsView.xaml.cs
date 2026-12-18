@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -147,7 +147,7 @@ public partial class PaymentsView : UserControl
         ConfirmPayBtn.IsEnabled = false;
         try
         {
-            var method = (MethodCombo.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Espèces";
+            var method = (MethodCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Especes";
             var payload = new
             {
                 apartmentId = _selectedUnpaidCell.ApartmentId,
@@ -189,7 +189,7 @@ public partial class PaymentsView : UserControl
         try
         {
             var pdfBytes = await ApiClientService.Instance.GetBytesAsync($"api/payments/{paymentId}/receipt");
-            var tempFile = Path.Combine(Path.GetTempPath(), $"Recu_SyndicSaaS_{paymentId}.pdf");
+            var tempFile = Path.Combine(Path.GetTempPath(), $"Recu_SyndicSaaS_{paymentId}_{DateTime.Now:yyyyMMddHHmmss}.pdf");
             await File.WriteAllBytesAsync(tempFile, pdfBytes);
 
             Process.Start(new ProcessStartInfo(tempFile) { UseShellExecute = true });

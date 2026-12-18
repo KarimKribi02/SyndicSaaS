@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -73,7 +73,7 @@ public partial class ExpensesView : UserControl
                 var fileBytes = await File.ReadAllBytesAsync(_selectedFilePath);
                 var fileContent = new ByteArrayContent(fileBytes);
                 fileContent.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-                form.Add(fileContent, "Receipt", Path.GetFileName(_selectedFilePath));
+                form.Add(fileContent, "ReceiptFile", Path.GetFileName(_selectedFilePath));
             }
 
             var response = await ApiClientService.Instance.Http.PostAsync("api/expenses", form);

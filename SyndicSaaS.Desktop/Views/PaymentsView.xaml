@@ -60,9 +60,9 @@
 
                 <TextBlock Text="Mode :" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <ComboBox x:Name="MethodCombo" Width="120" Height="30" Margin="0,0,16,0">
-                    <ComboBoxItem Content="Espèces" IsSelected="True"/>
-                    <ComboBoxItem Content="Virement"/>
-                    <ComboBoxItem Content="Chèque"/>
+                    <ComboBoxItem Content="Espèces" Tag="Especes" IsSelected="True"/>
+                    <ComboBoxItem Content="Virement" Tag="Virement"/>
+                    <ComboBoxItem Content="Chèque" Tag="Cheque"/>
                 </ComboBox>
 
                 <Button x:Name="ConfirmPayBtn" Content="Valider le paiement" Height="32" Padding="14,0"

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -49,9 +49,11 @@ public partial class TicketsView : UserControl
 
     private async void CreateTicketBtn_Click(object sender, RoutedEventArgs e)
     {
-        if (ApartmentCombo.SelectedValue is not int apartmentId || string.IsNullOrWhiteSpace(TicketTitleBox.Text))
+        if (ApartmentCombo.SelectedValue is not int apartmentId
+            || string.IsNullOrWhiteSpace(TicketTitleBox.Text)
+            || string.IsNullOrWhiteSpace(TicketDescBox.Text))
         {
-            MessageBox.Show("Sélectionnez un appartement et saisissez un titre.");
+            MessageBox.Show("Sélectionnez un appartement et saisissez un titre ainsi qu'une description.");
             return;
         }
 
